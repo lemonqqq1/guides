@@ -1,29 +1,30 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dota 2 — мета-сетка героев hursaalo</title><meta name="description" content="Где взять актуальную сетку и как её поставить за 2 минуты."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script defer src="guide-nav.js"></script></head><body><header class="top"><a href="./" class="brand">hursaalo</a></header><main><section class="hero"><div class="sq">🟥🟣</div><h1>Dota 2 — мета-сетка героев</h1><p class="lead">Где взять актуальную сетку и как её поставить за 2 минуты.</p></section><article class="guide"><h2>Dota 2 • Meta Hero Grids</h2>
-<p>Обнови сетку героев и удобнее ориентируйся по ролям и текущей мете.</p>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dota 2 — пользовательская сетка героев hursaalo</title><meta name="description" content="Где взять пользовательскую сетку и как установить её вручную в Windows."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script defer src="guide-nav.js"></script></head><body><header class="top"><a href="./" class="brand">hursaalo</a></header><main><section class="hero"><div class="sq">🟥🟣</div><h1>Dota 2 — пользовательская сетка героев</h1><p class="lead">Где взять пользовательскую сетку и как установить её вручную в Windows.</p></section><article class="guide"><h2>Dota 2 • Meta Hero Grids</h2>
+<p>Пользовательская сетка помогает разложить героев по ролям. Варианты на сторонних сайтах зависят от патча; проверяй версию перед скачиванием.</p>
 <h2>Что Ты Найдёшь</h2>
 <ul>
-<li>Источник для загрузки Meta Hero Grid</li>
-<li>Дополнительные генераторы и инструменты</li>
+<li>Источник готовых сеток и генератор в браузере</li>
+<li>Встроенный редактор Dota 2 без скачиваний</li>
 <li>Пошаговую установку для Windows</li>
 </ul>
 <h2>Основной Источник</h2>
 <p><a href="https://dota2protracker.com/meta-hero-grids" target="_blank" rel="noopener">dota2protracker.com/meta-hero-grids</a></p>
-<p>Открой страницу и найди кнопку Download Hero Grid Configuration.</p>
-<h2>Дополнительные Инструменты</h2>
+<p>Выбери раскладку и нажми <strong>Download grid</strong>. Убедись, что получил <code>hero_grid_config.json</code>. Кнопка <strong>Download the app from GitHub</strong> относится к отдельному приложению: для этих шагов оно не нужно.</p>
+<h2>Другой источник JSON</h2>
 <p><a href="https://dota2herogrid.com/" target="_blank" rel="noopener">dota2herogrid.com</a></p>
-<p><a href="https://github.com/maybewewill/metagrid" target="_blank" rel="noopener">github.com/maybewewill/metagrid</a></p>
+<h2>Сетка без скачиваний</h2>
+<p>Во вкладке «Герои» используй встроенный редактор сетки: создай отдельную раскладку и разложи героев по своим категориям. <a href="https://www.dota2.com/newsentry/1618401105534184135" target="_blank" rel="noopener">Обновление Valve о редакторе сеток</a>.</p>
 <h2>Установка • Windows</h2>
 <ol>
 <li>Скачай файл hero_grid_config.json.</li>
-<li>Открой папку Steam userdata и найди каталог своего Steam ID:</li>
+<li>Полностью закрой Dota 2. В папке установленного Steam найди <code>userdata</code>, затем папку своего аккаунта. Ниже пример: буква диска и папка Steam могут отличаться.</li>
 </ol>
-<div class="code"><code>C:\Program Files (x86)\Steam\userdata\ТВОЙ_STEAM_ID\570\remote\cfg</code><button class="copy" data-c="C:\Program Files (x86)\Steam\userdata\ТВОЙ_STEAM_ID\570\remote\cfg">Копировать</button></div>
+<div class="code"><code>C:\Program Files (x86)\Steam\userdata\ПАПКА_АККАУНТА\570\remote\cfg</code><button class="copy" data-c="C:\Program Files (x86)\Steam\userdata\ПАПКА_АККАУНТА\570\remote\cfg">Копировать</button></div>
 <ol>
-<li>Сделай резервную копию текущего hero_grid_config.json.</li>
-<li>Скопируй новый файл в папку cfg и проверь имя: hero_grid_config.json.</li>
-<li>Полностью перезапусти Dota 2.</li>
+<li>Если не уверен, что это твоя папка, или исходный <code>hero_grid_config.json</code> не найден, ничего не заменяй: воспользуйся редактором в игре. Если файл есть, скопируй его в отдельную папку и перед заменой убедись, что копия сохранилась.</li>
+<li>Замени только <code>hero_grid_config.json</code> в найденной папке <code>cfg</code>. Проверь расширение: нужен один <code>.json</code>.</li>
+<li>Запусти Dota 2.</li>
 <li>Открой вкладку «Герои» и проверь доступные сетки.</li>
 </ol>
-<h2>Совет</h2>
-<p>Перед заменой всегда сохраняй резервную копию. Если хочешь обновить сетку позже, снова скачай актуальный файл с выбранного источника.</p>
-<p>Важно: конфигурации и сайты сторонние. Их содержимое и доступность могут меняться; перед заменой файла проверь, что скачал нужный вариант.</p></article><section class="thanks"><h2>✦ Спасибо за покупку!</h2><p>Если всё получилось — подтвердите заказ на FunPay и оставьте короткий отзыв. Это очень помогает.</p><p>Что-то не открылось или непонятно — напишите в чат заказа, помогу.</p></section></main><footer>Материал носит справочный характер. Названия игр и сервисов принадлежат их правообладателям.</footer><script>document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;navigator.clipboard.writeText(b.dataset.c).then(()=>{const t=b.textContent;b.textContent='Скопировано ✓';setTimeout(()=>b.textContent=t,1400)})});</script></body></html>
+<h2>Если сетка не подошла</h2>
+<p>Закрой игру, верни сохранённый файл в ту же папку под именем <code>hero_grid_config.json</code> и проверь результат после запуска. Если не получилось, не меняй другие файлы: используй штатный редактор.</p>
+<p>Важно: конфигурации и сайты сторонние. Доступность сайтов и совместимость с каждым патчем не гарантируются. Не запускай сторонние программы для установки этой сетки.</p></article><section class="thanks"><h2>✦ Спасибо за покупку!</h2><p>Если всё получилось — подтвердите заказ на FunPay и оставьте короткий отзыв. Это очень помогает.</p><p>Что-то не открылось или непонятно — напишите в чат заказа, помогу.</p></section></main><footer>Материал носит справочный характер. Названия игр и сервисов принадлежат их правообладателям.</footer><script>document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;navigator.clipboard.writeText(b.dataset.c).then(()=>{const t=b.textContent;b.textContent='Скопировано ✓';setTimeout(()=>b.textContent=t,1400)})});</script></body></html>
