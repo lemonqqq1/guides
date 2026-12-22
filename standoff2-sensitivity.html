@@ -41,7 +41,14 @@ const result = document.getElementById('result');
 const apply = document.getElementById('apply');
 const storage = 'hursaalo-standoff-aim';
 let saved = {}, candidate = null, previous = null, step = null;
-try { saved = JSON.parse(localStorage.getItem(storage)) || {}; } catch {}
+function readSaved() {
+  const raw = localStorage.getItem(storage);
+  if (raw === null) return {};
+  const data = JSON.parse(raw);
+  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new TypeError('Invalid saved settings');
+  return data;
+}
+try { saved = readSaved(); } catch {}
 const format = number => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(number);
 function value() {
   const input = current.value.trim().replace(',', '.');
@@ -91,8 +98,14 @@ apply.onclick = () => {
 document.getElementById('save').onclick = () => {
   const chosen = value();
   if (chosen === null) { show('Введи проверенное значение.'); current.focus(); return; }
-  saved[mode.value] = chosen;
-  try { localStorage.setItem(storage,JSON.stringify(saved)); } catch {}
+  try {
+    const next = {...readSaved(), [mode.value]: chosen};
+    localStorage.setItem(storage,JSON.stringify(next));
+    saved = next;
+  } catch {
+    show('Не удалось сохранить в браузере. Запиши значение вручную: ' + format(chosen) + '.');
+    return;
+  }
   reset();
   renderSaved();
   show('Сохранено: ' + format(chosen) + '.');
