@@ -1,36 +1,16 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roblox — FPS Boost hursaalo</title><meta name="description" content="Инструменты и FastFlags для производительности Roblox."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script defer src="guide-nav.js"></script></head><body><header class="top"><a href="./" class="brand">hursaalo</a></header><main><section class="hero"><div class="sq">🟩🟣</div><h1>Roblox — FPS Boost</h1><p class="lead">Инструменты и FastFlags для производительности Roblox.</p></section><article class="guide"><h2>Roblox • Fps Boost &amp; Fastflags</h2>
-<p>Подборка инструментов и базовых параметров, которые можно изучить для настройки производительности Roblox.</p>
-<h2>Что Внутри</h2>
-<ul>
-<li>Ссылки на Bloxstrap, BetterStrap и Froststrap</li>
-<li>Пример JSON-набора FastFlags</li>
-<li>Краткий порядок импорта настроек</li>
-</ul>
-<h2>Инструменты И Источники</h2>
-<p><a href="https://bloxstrap.com/bloxstrap-fastflags-fps-boost/" target="_blank" rel="noopener">bloxstrap.com/bloxstrap-fastflags-fps-boost</a></p>
-<p><a href="https://betterroblox.com/roblox-fps-unlocker" target="_blank" rel="noopener">betterroblox.com/roblox-fps-unlocker</a></p>
-<p><a href="https://github.com/xarenav/FPS-Boost-FastFlags" target="_blank" rel="noopener">github.com/xarenav/FPS-Boost-FastFlags</a></p>
-<p><a href="https://froststrap.com/" target="_blank" rel="noopener">froststrap.com</a></p>
-<h2>Пример Fastflags</h2>
-<p>Скопируй блок ниже только после проверки актуальности параметров и совместимости с выбранным инструментом:</p>
-<div class="code block"><pre>{
-  &quot;DFIntTaskSchedulerTargetFps&quot;: 240,
-  &quot;FFlagDisablePostFx&quot;: true,
-  &quot;FFlagDisableBloom&quot;: true,
-  &quot;FFlagDisableDepthOfField&quot;: true
-}</pre><button class="copy" data-c="{
-  &quot;DFIntTaskSchedulerTargetFps&quot;: 240,
-  &quot;FFlagDisablePostFx&quot;: true,
-  &quot;FFlagDisableBloom&quot;: true,
-  &quot;FFlagDisableDepthOfField&quot;: true
-}">Копировать</button></div>
-<p>ОБЩИЙ ПОРЯДОК ИМПОРТА В Bloxstrap</p>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roblox Player на Windows — настройка графики и FPS | hursaalo</title><meta name="description" content="Как проверить графику и лимит FPS штатными параметрами Roblox Player на Windows."><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><script defer src="guide-nav.js"></script></head><body><header class="top"><a href="./" class="brand">hursaalo</a></header><main><section class="hero"><div class="sq">🟩🟣</div><h1>Roblox Player на Windows: графика и FPS</h1><p class="lead">Настройка через меню Roblox. Одно изменение за раз, с замером и возвратом прежнего значения.</p></section><article class="guide"><h2>Проверка FPS в Roblox Player на Windows</h2>
+<p>Выбери один и тот же плейс и участок игрового мира. Запиши текущие Graphics Mode, Graphics Quality и Maximum Framerate, если этот пункт виден. Никаких внешних программ для этих шагов не требуется.</p>
+<h2>1. Качество графики</h2>
 <ol>
-<li>Установи инструмент из официального источника.</li>
-<li>Открой Fast Flags → Fast Flag Editor.</li>
-<li>Выбери Import JSON и вставь проверенный JSON-блок.</li>
-<li>Сохрани изменения и проверь результат в игре.</li>
+<li>В плейсе открой Esc → Settings. Если игра дёргается, попробуй Graphics Mode → Manual и уменьши Graphics Quality на один шаг. Это может снизить детализацию.</li>
+<li>Сравни с исходным вариантом на том же участке за 30–60 секунд, с тем же лимитом кадров. Смотри на плавность; если доступна встроенная сводка Debug Stats, нажми <kbd>Shift+F5</kbd> и запиши FPS. Если улучшения нет или картинка стала хуже, верни исходный режим и уровень графики.</li>
 </ol>
-<h2>Важно</h2>
-<p>Совместимость и поддержка FastFlags могут меняться после обновлений Roblox. Не используй сомнительные инжекторы и не скачивай неизвестные исполняемые файлы.</p>
-<p>Это справочная инструкция, а не гарантия конкретного прироста FPS. Результат зависит от компьютера, игры и актуальной поддержки параметров.</p></article><section class="thanks"><h2>✦ Спасибо за покупку!</h2><p>Если всё получилось — подтвердите заказ на FunPay и оставьте короткий отзыв. Это очень помогает.</p><p>Что-то не открылось или непонятно — напишите в чат заказа, помогу.</p></section></main><footer>Материал носит справочный характер. Названия игр и сервисов принадлежат их правообладателям.</footer><script>document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;navigator.clipboard.writeText(b.dataset.c).then(()=>{const t=b.textContent;b.textContent='Скопировано ✓';setTimeout(()=>b.textContent=t,1400)})});</script></body></html>
+<p><a href="https://en.help.roblox.com/hc/en-us/articles/203314310-Graphics-Quality" target="_blank" rel="noopener">Roblox: настройка графики</a> · <a href="https://create.roblox.com/docs/performance-optimization/identify#client-compute" target="_blank" rel="noopener">Roblox: измерение FPS клиента</a></p>
+<h2>2. Максимальная частота кадров</h2>
+<p>Если в Settings есть Maximum Framerate, можешь отдельно проверить один из вариантов, которые предлагает твой клиент. Roblox документирует для Windows лимит до 240 FPS. Это потолок, а не обещание, что ПК его достигнет. Если настройки нет, пропусти этот шаг; не скачивай разблокировщик.</p>
+<p><a href="https://devforum.roblox.com/t/introducing-the-maximum-framerate-setting/2995965" target="_blank" rel="noopener">Roblox: Maximum Framerate</a></p>
+<h2>3. FastFlags и задержка сети</h2>
+<p>Roblox Player принимает локальные FastFlags только из списка разрешённых. Прежний JSON из этого гайда в опубликованном списке не подтверждён: не импортируй его и не подменяй файлы клиента. Сторонние загрузчики и наборы флагов не нужны.</p>
+<p>Если FPS нормальный, но персонажи скачут по карте или действия доходят с задержкой, отдельно проверь сеть. Настройка графики не устраняет сетевую задержку и не гарантирует прирост FPS.</p>
+<p><a href="https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569" target="_blank" rel="noopener">Roblox: список разрешённых FastFlags</a> · <a href="https://en.help.roblox.com/hc/en-us/articles/203314150-How-to-Reduce-Lag-and-Speed-Up-Play" target="_blank" rel="noopener">Roblox: отличия сетевых и графических тормозов</a></p>
+</article><section class="thanks"><h2>✦ Спасибо за покупку!</h2><p>Если всё получилось — подтвердите заказ на FunPay и оставьте короткий отзыв. Это очень помогает.</p><p>Что-то не открылось или непонятно — напишите в чат заказа, помогу.</p></section></main><footer>Материал носит справочный характер. Названия игр и сервисов принадлежат их правообладателям.</footer></body></html>
