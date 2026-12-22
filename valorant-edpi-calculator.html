@@ -40,7 +40,7 @@
 const form = document.getElementById('converter');
 const result = document.getElementById('result');
 const copy = document.getElementById('copy');
-let output = '';
+let output = '', revision = 0, copying = false;
 const format = (x, digits) => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:digits}).format(x);
 function number(id, integer) {
   const input = document.getElementById(id);
@@ -51,6 +51,7 @@ function number(id, integer) {
   return value;
 }
 function calculate(focus) {
+  revision++;
   try {
     const old = number('old-dpi',true), sens = number('sens',false), next = number('new-dpi',true);
     const edpi = old * sens;
@@ -58,7 +59,7 @@ function calculate(focus) {
     output = 'Новая сенса: ' + converted + ' · eDPI: ' + format(edpi, 3);
     result.textContent = output;
     result.classList.remove('error');
-    copy.disabled = false;
+    copy.disabled = copying;
   } catch (input) {
     output = '';
     result.textContent = 'Проверь поля: DPI должен быть целым числом, чувствительность — больше нуля.';
@@ -70,8 +71,19 @@ function calculate(focus) {
 form.onsubmit = event => { event.preventDefault(); calculate(true); };
 form.oninput = () => calculate(false);
 copy.onclick = async () => {
-  try { await navigator.clipboard.writeText(output); result.textContent = output + ' · Скопировано'; }
-  catch { result.textContent = output + ' · Можно выделить текст вручную'; }
+  if (copying || !output) return;
+  const snapshot = output, started = revision;
+  copying = true;
+  copy.disabled = true;
+  try {
+    await navigator.clipboard.writeText(snapshot);
+    if (revision === started) result.textContent = snapshot + ' · Скопировано';
+  } catch {
+    if (revision === started) result.textContent = snapshot + ' · Можно выделить текст вручную';
+  } finally {
+    copying = false;
+    copy.disabled = !output;
+  }
 };
 calculate(false);
 
