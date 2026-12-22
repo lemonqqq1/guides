@@ -183,9 +183,16 @@ function reflectSelection() {
 }
 for (const id of inputs) {
   el(id).addEventListener(id === 'value' ? 'input' : 'change', () => {
-    if (id === 'profile' || id === 'mode' || id === 'scope') reflectSelection();
-    else resetTrial(editable() ? 'Проверь текущее значение на полигоне и выбери результат пробы.' :
-      'Выбери доступный локальный профиль для записи.');
+    if (id === 'profile' || id === 'mode' || id === 'scope') {
+      reflectSelection();
+      return;
+    }
+    const message = editable() ? 'Проверь текущее значение на полигоне и выбери результат пробы.' :
+      'Выбери доступный локальный профиль для записи.';
+    if (id === 'value') {
+      candidate = null;
+      display(message);
+    } else resetTrial(message);
   });
 }
 el('under').onclick = () => test(1);
