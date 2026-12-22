@@ -16,11 +16,13 @@
 <section class="box" aria-labelledby="setup-title">
 <h2 id="setup-title">Подбор по одному прицелу</h2>
 <div class="fields">
+<label>Локальный профиль<select id="profile" aria-describedby="profile-hint"><option value="">Выбери профиль</option><option value="global">Общий профиль</option><option value="p1">Индивидуальный 1</option><option value="p2">Индивидуальный 2</option><option value="p3">Индивидуальный 3</option><option value="legacy">Без указанного профиля</option></select></label>
 <label>Что настраиваешь<select id="mode"><option value="camera">Камера</option><option value="ads">ADS при стрельбе</option><option value="gyro">Гироскоп</option><option value="adsGyro">Гироскоп при стрельбе</option></select></label>
-<label>Прицел<select id="scope"><option>Без прицела · TPP</option><option>Без прицела · FPP</option><option>Коллиматор / голограф</option><option>2×</option><option>3×</option><option>4×</option><option>6×</option><option>8×</option></select></label>
+<label>Прицел<select id="scope"><option value="tpp">Без прицела · TPP</option><option value="fpp">Без прицела · FPP</option><option value="red-dot">Коллиматор / голограф</option><option value="2x">2×</option><option value="3x">3×</option><option value="4x">4×</option><option value="6x">6×</option><option value="8x">8×</option></select></label>
 <label>Текущее значение, %<input id="value" type="number" min="1" max="1000" step="1" inputmode="numeric" placeholder="Из настроек игры"></label>
 <label>Шаг замера<select id="step"><option value="10">10% от текущего</option><option value="5">5% от текущего</option><option value="2">2% от текущего</option></select></label>
 </div>
+<p id="profile-hint"><small>Профили существуют только в этом браузере. Редактируй их в одной вкладке: одновременная запись из двух вкладок может перезаписать последние изменения. Старые записи вынесены в «Без указанного профиля» и не считаются общими.</small></p>
 <p id="drill"></p>
 <div class="commands"><button type="button" id="under">Не довожу</button><button type="button" id="over">Перелетаю</button><button type="button" class="primary" id="save">Комфортно</button></div>
 <div class="output" id="result" role="status">Введи процент из игры и выбери результат пробы.</div>
@@ -29,62 +31,141 @@
 <aside class="box">
 <h2>Как проверить</h2>
 <ol class="prose"><li>На полигоне выбери своё оружие, прицел и привычные обвесы.</li><li>Сделай три одинаковые попытки. Если ошибка повторилась хотя бы дважды, меняй один параметр.</li><li>Введи предложенное значение в игре и повтори тест. Если отклонение сменило сторону, калькулятор уменьшит шаг.</li></ol>
-<p><small>Игра и аккаунт не подключаются. Сохраняются только выбранные значения в этом браузере.</small></p>
+<p><small>Игра и аккаунт не подключаются. Выбери отдельный локальный профиль для каждого набора значений.</small></p>
 </aside>
-<section class="box"><h2>Мои настройки</h2><p id="nothing">Здесь появятся комфортные значения для каждого прицела.</p><ul id="saved" class="saved"></ul><div class="controls"><button type="button" id="copy" disabled>Скопировать значения</button><button type="button" id="clear" disabled>Очистить</button></div></section>
+<section class="box"><h2>Мои настройки</h2><p id="nothing">Нет сохранённых результатов для выбранного профиля.</p><ul id="saved" class="saved"></ul><div class="controls"><button type="button" id="copy" disabled>Скопировать значения</button><button type="button" id="clear" disabled>Очистить выбранный профиль</button></div></section>
 </div>
 <p><small>Путь в игре: «Настройки» → «Чувствительность». Если у оружия включён собственный профиль, сверяй значения именно в нём. <a href="https://pubgmobile.helpshift.com/hc/en/3-pubg-mobile/faq/487-i-want-to-change-the-sensitivity-according-to-each-weapons/">Справка PUBG Mobile</a></small></p>
 </main>
 <script>
+'use strict';
 const el = id => document.getElementById(id);
+const profiles = new Map([
+  ['global','Общий профиль'], ['p1','Индивидуальный 1'],
+  ['p2','Индивидуальный 2'], ['p3','Индивидуальный 3'],
+  ['legacy','Без указанного профиля']
+]);
+const modes = new Map([['camera','Камера'],['ads','ADS при стрельбе'],
+  ['gyro','Гироскоп'],['adsGyro','Гироскоп при стрельбе']]);
+const scopes = new Map([['tpp','Без прицела · TPP'],['fpp','Без прицела · FPP'],
+  ['red-dot','Коллиматор / голограф'],['2x','2×'],['3x','3×'],
+  ['4x','4×'],['6x','6×'],['8x','8×']]);
 const drills = {
   camera:'Без стрельбы одним привычным свайпом переводи прицел между двумя целями.',
   ads:'С выключенным для теста гироскопом сделай короткие очереди в стену и сравни движение прицела с движением пальца.',
   gyro:'Без стрельбы переводи прицел наклоном телефона, сохраняя привычный хват.',
   adsGyro:'Стреляй короткими очередями, компенсируя наклоном. Не меняй параллельно чувствительность ADS пальцем.'
 };
-const inputs = ['mode','scope','value','step'];
-const storage = 'pubg-mobile-sensitivity-v1';
-let saved = {};
-try { saved = JSON.parse(localStorage.getItem(storage)) || {}; } catch {}
+const v1 = 'pubg-mobile-sensitivity-v1', v2 = 'pubg-mobile-sensitivity-v2';
+const encode = (p,m,s) => JSON.stringify([p,m,s]);
+const caption = (m,s) => modes.get(m) + ' · ' + scopes.get(s);
+const validValue = n => Number.isInteger(n) && n >= 1 && n <= 1000;
+const inputs = ['profile','mode','scope','value','step'];
+let saved = new Map(), legacyIgnored = 0, lastV2 = null, storageBlocked = false;
 let candidate = null, previousDirection = null, effectiveStep = null, baseline = null;
-function value() {
-  const x = el('value').valueAsNumber;
-  return el('value').validity.valid && Number.isInteger(x) && x > 0 ? x : null;
+let uiRevision = 0, copyPending = false;
+const legacyLabels = new Map();
+for (const m of modes.keys()) for (const s of scopes.keys()) legacyLabels.set(caption(m,s), [m,s]);
+try {
+  lastV2 = localStorage.getItem(v2);
+  if (lastV2 !== null) {
+    const data = JSON.parse(lastV2), map = new Map();
+    if (!data || data.version !== 2 || !Array.isArray(data.rows) ||
+        !Number.isSafeInteger(data.legacyIgnored) || data.legacyIgnored < 0 ||
+        data.rows.length > profiles.size * modes.size * scopes.size) throw Error();
+    for (const row of data.rows) {
+      if (!Array.isArray(row) || row.length !== 4) throw Error();
+      const [p,m,s,n] = row, key = encode(p,m,s);
+      if (!profiles.has(p) || !modes.has(m) || !scopes.has(s) || !validValue(n) || map.has(key)) throw Error();
+      map.set(key,n);
+    }
+    legacyIgnored = data.legacyIgnored;
+    saved = map;
+  } else {
+    const old = localStorage.getItem(v1);
+    if (old !== null) {
+      const parsed = JSON.parse(old);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw Error();
+      for (const [label,n] of Object.entries(parsed)) {
+        const ids = legacyLabels.get(label);
+        if (!ids || !validValue(n)) { legacyIgnored++; continue; }
+        saved.set(encode('legacy',...ids),n);
+      }
+    }
+  }
+} catch {
+  storageBlocked = true;
+  el('profile-hint').textContent = 'Хранилище недоступно или повреждено. Запись отключена; прежние данные не изменены.';
 }
-function selection() { return el('mode').selectedOptions[0].text + ' · ' + el('scope').value; }
+if (!storageBlocked && legacyIgnored) {
+  el('profile-hint').textContent += ' Перенесены только распознанные строки. Пропущено: ' + legacyIgnored + '. Исходная копия сохранена.';
+}
+const activeProfile = () => profiles.has(el('profile').value) ? el('profile').value : null;
+function key() {
+  const p = activeProfile(), m = el('mode').value, s = el('scope').value;
+  return p && modes.has(m) && scopes.has(s) ? encode(p,m,s) : null;
+}
+const editable = () => !storageBlocked && activeProfile() !== 'legacy' && key() !== null;
+const value = () => el('value').validity.valid && validValue(el('value').valueAsNumber) ? el('value').valueAsNumber : null;
 function display(message) {
+  uiRevision++;
   el('result').textContent = message;
-  el('apply').disabled = candidate === null;
-  el('restore').hidden = baseline === null;
+  for (const id of ['under','over','save']) el(id).disabled = !editable();
+  el('apply').disabled = !editable() || candidate === null;
+  el('restore').hidden = !editable() || baseline === null;
 }
 function resetTrial(message) {
   candidate = previousDirection = effectiveStep = baseline = null;
   display(message);
 }
+function profileRows() {
+  const p = activeProfile();
+  return [...saved].flatMap(([k,n]) => {
+    const [owner,m,s] = JSON.parse(k);
+    return owner === p ? [[caption(m,s),n]] : [];
+  });
+}
 function renderSaved() {
-  const entries = Object.entries(saved);
-  el('saved').replaceChildren(...entries.map(([name, number]) => {
+  const entries = profileRows();
+  el('saved').replaceChildren(...entries.map(([name,number]) => {
     const row = document.createElement('li');
     row.textContent = name + ' — ' + number + '%';
     return row;
   }));
   el('nothing').hidden = entries.length > 0;
-  el('copy').disabled = el('clear').disabled = !entries.length;
+  el('copy').disabled = copyPending || !entries.length;
+  el('clear').disabled = !entries.length || !editable();
 }
-function persist() {
-  try { localStorage.setItem(storage, JSON.stringify(saved)); } catch {}
-  renderSaved();
+function persist(next) {
+  try {
+    if (localStorage.getItem(v2) !== lastV2) {
+      display('Список изменился в другой вкладке. Перезагрузи страницу перед записью.');
+      return false;
+    }
+    const raw = JSON.stringify({version:2,legacyIgnored,
+      rows:[...next].map(([k,n]) => [...JSON.parse(k),n])});
+    localStorage.setItem(v2,raw);
+    lastV2 = raw;
+    saved = next;
+    renderSaved();
+    return true;
+  } catch {
+    display('Сохранить не удалось. Проверь доступность хранилища и не закрывай страницу, если нужен введённый процент.');
+    return false;
+  }
 }
 function test(direction) {
+  if (!editable()) return;
   const current = value();
-  if (!current) { display('Введи целый процент из настроек игры.'); el('value').focus(); return; }
+  if (current === null) { display('Введи целый процент из настроек игры.'); el('value').focus(); return; }
+  const step = Number(el('step').value);
+  if (![2,5,10].includes(step)) { resetTrial('Выбери шаг замера.'); return; }
   baseline ??= current;
-  effectiveStep ??= Number(el('step').value);
-  if (previousDirection !== null && previousDirection !== direction) effectiveStep = Math.max(2, effectiveStep / 2);
+  effectiveStep ??= step;
+  if (previousDirection !== null && previousDirection !== direction) effectiveStep = Math.max(2,effectiveStep/2);
   previousDirection = direction;
-  const delta = Math.max(1, Math.round(current * effectiveStep / 100));
-  candidate = Math.max(1, Math.min(1000, current + direction * delta));
+  const delta = Math.max(1,Math.round(current*effectiveStep/100));
+  candidate = Math.max(1,Math.min(1000,current + direction*delta));
   if (candidate === current) {
     candidate = null;
     display('Достигнут предел ввода. Проверь доступный диапазон в игре и сравни с соседним значением.');
@@ -92,43 +173,70 @@ function test(direction) {
   }
   display('Следующая проба: ' + candidate + '%. Если значение выходит за пределы ползунка в игре, остановись на ближайшем допустимом значении.');
 }
+function reflectSelection() {
+  el('value').value = saved.get(key()) ?? '';
+  el('drill').textContent = modes.has(el('mode').value) ? drills[el('mode').value] : '';
+  renderSaved();
+  resetTrial(storageBlocked ? 'Запись недоступна.' : activeProfile() === 'legacy' ?
+    'Старые результаты без профиля: только просмотр.' : !editable() ?
+    'Выбери локальный профиль, режим и прицел.' : 'Проверь текущее значение на полигоне и выбери результат пробы.');
+}
 for (const id of inputs) {
   el(id).addEventListener(id === 'value' ? 'input' : 'change', () => {
-    if (id === 'mode' || id === 'scope') el('value').value = saved[selection()] ?? '';
-    el('drill').textContent = drills[el('mode').value];
-    resetTrial('Проверь текущее значение на полигоне и выбери результат пробы.');
+    if (id === 'profile' || id === 'mode' || id === 'scope') reflectSelection();
+    else resetTrial(editable() ? 'Проверь текущее значение на полигоне и выбери результат пробы.' :
+      'Выбери доступный локальный профиль для записи.');
   });
 }
 el('under').onclick = () => test(1);
 el('over').onclick = () => test(-1);
 el('apply').onclick = () => {
-  if (candidate === null) return;
+  if (!editable() || candidate === null) return;
   el('value').value = candidate;
   candidate = null;
   display('Поставь это значение в игре и повтори тест.');
 };
 el('restore').onclick = () => {
-  if (baseline === null) return;
+  if (!editable() || baseline === null) return;
   el('value').value = baseline;
   resetTrial('Стартовое значение восстановлено в калькуляторе.');
 };
 el('save').onclick = () => {
+  if (!editable()) return;
   const current = value();
-  if (!current) { el('value').focus(); display('Введи процент, который проверил в игре.'); return; }
-  saved[selection()] = current;
-  persist();
-  resetTrial('Сохранено: ' + selection() + ', ' + current + '%.');
+  if (current === null) { el('value').focus(); display('Введи процент, который проверил в игре.'); return; }
+  const next = new Map(saved); next.set(key(),current);
+  if (persist(next)) resetTrial('Сохранено в «' + profiles.get(activeProfile()) + '»: ' +
+    caption(el('mode').value,el('scope').value) + ', ' + current + '%.');
 };
 el('copy').onclick = async () => {
+  const selected = activeProfile(), entries = profileRows();
+  if (copyPending || !selected || !entries.length) return;
+  copyPending = true;
+  renderSaved();
+  display('Копирую профиль «' + profiles.get(selected) + '»…');
+  const intent = uiRevision;
+  const stillCurrent = () => uiRevision === intent && activeProfile() === selected;
   try {
-    await navigator.clipboard.writeText(Object.entries(saved).map(([k,v]) => k + ': ' + v + '%').join('\n'));
-    display('Настройки скопированы.');
-  } catch { display('Копирование недоступно. Значения можно выделить в списке.'); }
+    await navigator.clipboard.writeText(entries.map(([k,v]) => k + ': ' + v + '%').join('\n'));
+    if (stillCurrent()) display('Настройки профиля «' + profiles.get(selected) + '» скопированы.');
+  } catch {
+    if (stillCurrent()) display('Копирование недоступно. Значения можно выделить в списке.');
+  } finally {
+    copyPending = false;
+    renderSaved();
+  }
 };
-el('clear').onclick = () => { saved = {}; persist(); display('Список очищен.'); };
-el('drill').textContent = drills.camera;
-el('value').value = saved[selection()] ?? '';
-renderSaved();
+el('clear').onclick = () => {
+  if (!editable() || !profileRows().length) return;
+  const p = activeProfile();
+  const next = new Map([...saved].filter(([k]) => JSON.parse(k)[0] !== p));
+  if (persist(next)) {
+    reflectSelection();
+    display('Очищен только выбранный локальный профиль.');
+  }
+};
+reflectSelection();
 </script>
 </body>
 </html>
